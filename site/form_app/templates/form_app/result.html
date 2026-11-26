@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Form Result</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Trebuchet MS", sans-serif;
+            color: #233238;
+            background: #edf4f2;
+        }
+        body { max-width: 720px; margin: 48px auto; padding: 0 20px; }
+        h1 { margin-bottom: 20px; color: #174e4a; }
+        #loading { color: #536765; }
+        #final-result {
+            padding: 20px 24px;
+            border: 1px solid #bdd2cd;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 8px 24px #26433b12;
+        }
+        #final-result p { overflow-wrap: anywhere; }
+        #status { color: #176b61; font-size: 1.15rem; font-weight: 700; }
+        button {
+            margin-top: 8px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 4px;
+            background: #176b61;
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button:hover { background: #10554d; }
+        .appear { animation: appear 350ms ease-out; }
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 480px) { body { margin-top: 28px; } }
+    </style>
+</head>
+<body>
+    <h1>Form Result</h1>
+    <p id="loading">Analyzing submitted data...</p>
+    <div id="final-result" style="display: none;">
+        <p>Name: {{ name }}</p>
+        <p>Age: {{ age }}</p>
+        <p>Phone number: {{ phone_number }}</p>
+        <p>ID Card: {{ id_card_name }}</p>
+        <p id="status">{{ status }}</p>
+        <button id="download-json" type="button">Download JSON</button>
+    </div>
+    {{ download_data|json_script:"download-data" }}
+    <script>
+        setTimeout(function () {
+            document.getElementById("loading").style.display = "none";
+            const finalResult = document.getElementById("final-result");
+            finalResult.style.display = "block";
+            finalResult.classList.add("appear");
+        }, 3000);
+
+        document.getElementById("download-json").addEventListener("click", function () {
+            const data = JSON.parse(document.getElementById("download-data").textContent);
+            const file = new Blob([JSON.stringify(data, null, 2)], {
+                type: "application/json"
+            });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(file);
+            link.download = "submitted-info.json";
+            link.click();
+            URL.revokeObjectURL(link.href);
+        });
+    </script>
+</body>
+</html>
