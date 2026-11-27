@@ -60,7 +60,7 @@ def fill_form(driver: WebDriver, wait: WebDriverWait, **form_details) -> None:
 
         # send the keys
         _scroll_and_type(driver, name_bx, form_details.get("name", "johnDoe"))
-        _scroll_and_type(driver, age_bx, int(form_details.get("age", "0")))
+        _scroll_and_type(driver, age_bx, form_details.get("age", "0"))
         _scroll_and_type(driver, phone_bx, form_details.get("phone_num", "*************"))
 
         # send the file 
