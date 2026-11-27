@@ -45,7 +45,7 @@ def start_driver(time: int) -> tuple[WebDriver, WebDriverWait]:
     return my_driver, WebDriverWait(my_driver, time)
 
 
-def _scroll_and_type(driver: WebDriver, element: WebElement, text: str):
+def _scroll_and_type(driver: WebDriver, element: WebElement, text):
     # Scroll to the element first
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
     element.send_keys(text)
@@ -57,10 +57,25 @@ def fill_form(driver: WebDriver, wait: WebDriverWait, **form_details) -> None:
     try:
         name_bx = wait.until(EC.visibility_of_element_located((By.ID, "name")))
         age_bx = wait.until(EC.visibility_of_element_located((By.ID, "age")))
-        phone_bx = wait.until(EC.visibility_of_element_located((By.ID, "phone")))
+        phone_bx = wait.until(EC.visibility_of_element_located((By.ID, "phone_number")))
         id_elem = wait.until(EC.presence_of_element_located((By.ID, "id_card")))
 
         # send the keys
+        _scroll_and_type(driver, name_bx, form_details.get("name", "johnDoe"))
+        _scroll_and_type(driver, age_bx, int(form_details.get("age", 0)))
+        _scroll_and_type(driver, phone_bx, form_details.get("phone_num", "*************"))
+
+        # send the file 
+        id_path = form_details.get("id_path")
+
+        if id_path is not None:
+            _scroll_and_type(driver, id_elem, str(id_path))
+    except WebDriverException as err:
+        print(f"Webdriver -- failed to fill form: {err}")
+        driver.quit()
+    except (TypeError, ValueError):
+        print("Error while filling form proceeding")
+
     
         
 
@@ -81,8 +96,13 @@ def download_result(driver: WebDriver) -> Path:
 
 
 def main() -> None:
-    pass
+    d, w = start_driver(10)
+
+    d.get(url)
+
+    fill_form(d, w)
+    input("...")
 
 
 if __name__ == "__main__":
-    pass
+    main()
