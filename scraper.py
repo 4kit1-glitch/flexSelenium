@@ -62,7 +62,7 @@ def fill_form(driver: WebDriver, wait: WebDriverWait, **form_details) -> None:
 
         # send the keys
         _scroll_and_type(driver, name_bx, form_details.get("name", "johnDoe"))
-        _scroll_and_type(driver, age_bx, int(form_details.get("age", 0)))
+        _scroll_and_type(driver, age_bx, int(form_details.get("age", "0")))
         _scroll_and_type(driver, phone_bx, form_details.get("phone_num", "*************"))
 
         # send the file 
@@ -106,13 +106,14 @@ def download_result(driver: WebDriver, wait: WebDriverWait) -> None:
 
 
 def main() -> None:
+    """entry pt"""
     
     dummy_id_path = Path.cwd() / "fake_id.txt"
     dummy_id_path.write_text("This is fake ID data for automation testing.")
 
     dummy_form_data = {
         "name": "Automation Tester",
-        "age": 25, 
+        "age": "25", 
         "phone_num": "+237600000000",
         "id_path": dummy_id_path
     }
