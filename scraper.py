@@ -10,12 +10,10 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import WebDriverException
 
 
 url = "http://127.0.0.1:8000"
-result_dir = "http://127.0.0.1:8000/result/"
 
 HOME = Path.cwd()
 DOWN_DIR = HOME / "results"
