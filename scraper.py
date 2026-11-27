@@ -19,7 +19,7 @@ HOME = Path.cwd()
 DOWN_DIR = HOME / "results"
 
 
-def start_driver(time: int) -> tuple[WebDriver, WebDriverWait]:
+def start_driver(timeout: int) -> tuple[WebDriver, WebDriverWait]:
     """ returns the the driver and wait objects"""  
 
     options = Options()
@@ -40,7 +40,7 @@ def start_driver(time: int) -> tuple[WebDriver, WebDriverWait]:
     )
 
     my_driver = webdriver.Firefox(options=options)
-    return my_driver, WebDriverWait(my_driver, time)
+    return my_driver, WebDriverWait(my_driver, timeout)
 
 
 def _scroll_and_type(driver: WebDriver, element: WebElement, text):
@@ -50,7 +50,7 @@ def _scroll_and_type(driver: WebDriver, element: WebElement, text):
 
 def fill_form(driver: WebDriver, wait: WebDriverWait, **form_details) -> None:
     """ fills the form 
-        might switch to actusal vars that add dict unloading overhead for 3 vars
+        might switch to actual vars that add dict unloading overhead for 3 vars
     """
     try:
         name_bx = wait.until(EC.visibility_of_element_located((By.ID, "name")))
