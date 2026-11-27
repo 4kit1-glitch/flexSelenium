@@ -15,8 +15,12 @@ HOME = Path.cwd()
 DOWN_DIR = HOME / "results"
 
 
-def start_driver() -> tuple:
-    
+def start_driver(time: int) -> tuple:
+    """ returns the the driver and wait objects"""
+    my_driver = webdriver.Firefox()
+    return my_driver, WebDriverWait(my_driver, time)
+
+
 def submit_form() -> None:
     pass
 
