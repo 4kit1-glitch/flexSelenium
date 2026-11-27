@@ -87,11 +87,22 @@ def submit_form(driver: WebDriver, wait: WebDriverWait) -> None:
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_bt)
     submit_bt.click()
 
-def read_scr_rsults(driver: WebDriver) -> dict:
-    pass
 
-def download_result(driver: WebDriver) -> Path:
-    pass
+def read_scr_rsults(driver: WebDriver, wait: WebDriverWait) -> None:
+    """ read results from the screen"""
+    result_div = wait.until(EC.visibility_of_element_located((By.ID, "final-result")))
+
+    all_results = result_div.find_elements(By.TAG_NAME, "p")
+
+    for element in all_results:
+        print(element.text)
+    
+def download_result(driver: WebDriver, wait: WebDriverWait) -> None:
+    """ click download bt """
+    dw_bt = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='Download JSON']")))
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", dw_bt)
+    dw_bt.click()
+    
 
 
 def main() -> None:
@@ -100,6 +111,10 @@ def main() -> None:
     d.get(url)
 
     fill_form(d, w)
+    submit_form(d, w)
+
+    read_scr_rsults(d, w)
+    
     input("...")
 
 
