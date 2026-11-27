@@ -106,17 +106,37 @@ def download_result(driver: WebDriver, wait: WebDriverWait) -> None:
 
 
 def main() -> None:
-    d, w = start_driver(10)
-
-    d.get(url)
-
-    fill_form(d, w)
-    submit_form(d, w)
-
-    read_scr_rsults(d, w)
     
-    input("...")
+    dummy_id_path = Path.cwd() / "fake_id.txt"
+    dummy_id_path.write_text("This is fake ID data for automation testing.")
 
+    dummy_form_data = {
+        "name": "Automation Tester",
+        "age": 25, 
+        "phone_num": "+237600000000",
+        "id_path": dummy_id_path
+    }
+
+    driver, wait = start_driver(10)
+
+    try:
+        driver.get(url)
+        
+        # 4. Pass the dictionary using ** (unpacking it into kwargs)
+        fill_form(driver, wait, **dummy_form_data)
+        
+        submit_form(driver, wait)
+        read_scr_rsults(driver, wait)
+        download_result(driver, wait)
+        
+        print("Automation completed successfully!")
+        
+    except (WebDriverException, OSError) as e:
+        print(f"An unexpected error occurred: {e}")
+    finally:
+        input("\nPress Enter to close the browser...")
+        dummy_id_path.unlink(missing_ok=True)
+        driver.quit()
 
 if __name__ == "__main__":
     main()
