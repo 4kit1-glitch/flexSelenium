@@ -76,17 +76,16 @@ def fill_form(driver: WebDriver, wait: WebDriverWait, **form_details) -> None:
     except (TypeError, ValueError):
         print("Error while filling form proceeding")
 
-    
-        
-
         
 
 
         
 
 def submit_form(driver: WebDriver, wait: WebDriverWait) -> None:
+    """ click the submit bt"""
     submit_bt = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='Submit']")))
-    pass
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_bt)
+    submit_bt.click()
 
 def read_scr_rsults(driver: WebDriver) -> dict:
     pass
