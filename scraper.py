@@ -40,19 +40,37 @@ def start_driver(time: int) -> tuple[WebDriver, WebDriverWait]:
     options.set_preference("browser.helperApps.neverAsk.openFile", 
         "application/pdf,application/zip,application/octet-stream,text/csv,image/jpeg"
     )
-    
+
     my_driver = webdriver.Firefox(options=options)
     return my_driver, WebDriverWait(my_driver, time)
 
+
+def _scroll_and_type(driver: WebDriver, element: WebElement, text: str):
+    # Scroll to the element first
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+    element.send_keys(text)
 
 def fill_form(driver: WebDriver, wait: WebDriverWait, **form_details) -> None:
     """ fills the form 
         might switch to actusal vars that add dict unloading overhead for 3 vars
     """
+    try:
+        name_bx = wait.until(EC.visibility_of_element_located((By.ID, "name")))
+        age_bx = wait.until(EC.visibility_of_element_located((By.ID, "age")))
+        phone_bx = wait.until(EC.visibility_of_element_located((By.ID, "phone")))
+        id_elem = wait.until(EC.presence_of_element_located((By.ID, "id_card")))
+
+        # send the keys
+    
+        
 
         
 
-def submit_form(driver: WebDriver) -> None:
+
+        
+
+def submit_form(driver: WebDriver, wait: WebDriverWait) -> None:
+    submit_bt = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='Submit']")))
     pass
 
 def read_scr_rsults(driver: WebDriver) -> dict:
