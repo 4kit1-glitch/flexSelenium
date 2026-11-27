@@ -13,10 +13,10 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import WebDriverException
 
 
-url = "http://127.0.0.1:8000"
+url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
 
 HOME = Path.cwd()
-DOWN_DIR = HOME / "results"
+DOWN_DIR = HOME / "results" 
 
 
 def start_driver(timeout: int) -> tuple[WebDriver, WebDriverWait]:
