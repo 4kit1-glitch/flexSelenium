@@ -8,6 +8,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
+from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import WebDriverException
@@ -21,8 +22,26 @@ DOWN_DIR = HOME / "results"
 
 
 def start_driver(time: int) -> tuple[WebDriver, WebDriverWait]:
-    """ returns the the driver and wait objects"""
-    my_driver = webdriver.Firefox()
+    """ returns the the driver and wait objects"""  
+
+    options = Options()
+    
+    # use the custom directory
+    options.set_preference("browser.download.folderList", 2)
+    options.set_preference("browser.download.dir", str(DOWN_DIR))
+    options.set_preference("browser.download.useDownloadDir", True)
+    
+    # Tell Firefox to never ask where to save specific MIME types
+    options.set_preference("browser.helperApps.neverAsk.saveToDisk", 
+        "application/pdf,application/zip,application/octet-stream,text/csv,image/jpeg"
+    )
+    
+    # disable what to do with files popup
+    options.set_preference("browser.helperApps.neverAsk.openFile", 
+        "application/pdf,application/zip,application/octet-stream,text/csv,image/jpeg"
+    )
+    
+    my_driver = webdriver.Firefox(options=options)
     return my_driver, WebDriverWait(my_driver, time)
 
 
